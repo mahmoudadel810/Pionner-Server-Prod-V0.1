@@ -551,7 +551,7 @@ export const updateProduct = async (req, res, next) => {
 		const product = await productModel.findByIdAndUpdate(
 			id,
 			updateData,
-			{ new: true }
+			{ returnDocument: 'after' }
 		);
 
 		if (!product) {
@@ -588,7 +588,7 @@ export const updateProductStock = async (req, res, next) => {
 		const product = await productModel.findByIdAndUpdate(
 			id,
 			{ stockQuantity },
-			{ new: true }
+			{ returnDocument: 'after' }
 		);
 
 		if (!product) {
@@ -625,7 +625,7 @@ export const updateProductPrice = async (req, res, next) => {
 		const product = await productModel.findByIdAndUpdate(
 			id,
 			{ price },
-			{ new: true }
+			{ returnDocument: 'after' }
 		);
 
 		if (!product) {
