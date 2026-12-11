@@ -14,7 +14,8 @@ const userSchema = new mongoose.Schema(
 			lowercase: true,
 			trim: true,
 			match: [
-                /^\w+([.-]?\w+)*@\w+([.-]?\w+)*(\.\w{2,3})+$/,
+                // Any TLD of two or more letters (.store, .info, .travel...); Joi already checks the format on signup
+                /^\w+([.-]?\w+)*@\w+([.-]?\w+)*(\.\w{2,})+$/,
                 'Please enter a valid email',
             ],
 		},
