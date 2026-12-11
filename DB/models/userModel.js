@@ -71,16 +71,11 @@ const userSchema = new mongoose.Schema(
 	}
 );
 
-userSchema.pre("save", async function (next) {
-	if (!this.isModified("password")) return next();
-
-	try {
-		const saltRounds = +(process.env.SALT_ROUNDS);
-		this.password = await bcrypt.hash(this.password, saltRounds);
-		next();
-	} catch (error) {
-		next(error);
-	}
+// Mongoose 9 hooks take no next(): an async hook resolves to continue and throws to fail the save
+userSchema.pre("save", async function () {
+	if (!this.isModified("password")) return;
+	const saltRounds = +(process.env.SALT_ROUNDS);
+	this.password = await bcrypt.hash(this.password, saltRounds);
 });
 
 userSchema.methods.comparePassword = async function (password) {

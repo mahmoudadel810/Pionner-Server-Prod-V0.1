@@ -51,7 +51,7 @@ export const updateOrderStatus = async (orderId, status, additionalData = {}) =>
         const updatedOrder = await orderModel.findByIdAndUpdate(
             orderId,
             updateData,
-            { new: true, runValidators: true }
+            { returnDocument: 'after', runValidators: true }
         );
         
         if (!updatedOrder) {
