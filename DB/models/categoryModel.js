@@ -55,27 +55,22 @@ const categorySchema = new mongoose.Schema(
 );
 
 // Generate a unique, URL-friendly slug from the category name
-categorySchema.pre('save', async function(next) {
-	try {
-		if ((this.isModified('name') || !this.slug) && this.name) {
-			const baseSlug = this.name
-				.toLowerCase()
-				.replace(/[^a-z0-9]+/g, '-')
-				.replace(/(^-|-$)/g, '');
+categorySchema.pre('save', async function() {
+	if ((this.isModified('name') || !this.slug) && this.name) {
+		const baseSlug = this.name
+			.toLowerCase()
+			.replace(/[^a-z0-9]+/g, '-')
+			.replace(/(^-|-$)/g, '');
 
-			let uniqueSlug = baseSlug;
-			let counter = 1;
+		let uniqueSlug = baseSlug;
+		let counter = 1;
 
-			// Ensure uniqueness by appending a counter if needed
-			while (await this.constructor.findOne({ slug: uniqueSlug, _id: { $ne: this._id } })) {
-				uniqueSlug = `${baseSlug}-${counter++}`;
-			}
-
-			this.slug = uniqueSlug;
+		// Ensure uniqueness by appending a counter if needed
+		while (await this.constructor.findOne({ slug: uniqueSlug, _id: { $ne: this._id } })) {
+			uniqueSlug = `${baseSlug}-${counter++}`;
 		}
-		return next();
-	} catch (err) {
-		return next(err);
+
+		this.slug = uniqueSlug;
 	}
 });
 

@@ -98,7 +98,7 @@ const orderSchema = new mongoose.Schema(
 	{ timestamps: true }
 );
 
-orderSchema.pre('save', function(next) {
+orderSchema.pre('save', function() {
 	if (this.isModified('products')) {
 		const categoryMap = new Map();
 		
@@ -122,7 +122,6 @@ orderSchema.pre('save', function(next) {
 		
 		this.categoryBreakdown = Array.from(categoryMap.values());
 	}
-	next();
 });
 
 orderSchema.virtual('totalItems').get(function() {

@@ -498,7 +498,7 @@ export const resetPassword = async (req, res, next) => {
 					resetPasswordTokenExpiresIn: null
 				}
 			},
-			{ new: true }
+			{ returnDocument: 'after' }
 		);
 
 		await sendEmail({
@@ -592,7 +592,7 @@ export const updateProfile = async (req, res, next) => {
 					phone: phone || req.user.phone,
 				}
 			},
-			{ new: true, select: '-password' }
+			{ returnDocument: 'after', select: '-password' }
 		);
 
 		res.status(200).json({
@@ -713,7 +713,7 @@ export const updateUserStatus = async (req, res, next) => {
 		const user = await userModel.findByIdAndUpdate(
 			id,
 			{ status },
-			{ new: true, select: '-password -resetPasswordToken -resetPasswordTokenExpiresIn' }
+			{ returnDocument: 'after', select: '-password -resetPasswordToken -resetPasswordTokenExpiresIn' }
 		);
 
 		if (!user) {
@@ -750,7 +750,7 @@ export const updateUserRole = async (req, res, next) => {
 		const user = await userModel.findByIdAndUpdate(
 			id,
 			{ role },
-			{ new: true, select: '-password -resetPasswordToken -resetPasswordTokenExpiresIn' }
+			{ returnDocument: 'after', select: '-password -resetPasswordToken -resetPasswordTokenExpiresIn' }
 		);
 
 		if (!user) {

@@ -236,7 +236,7 @@ export const updateOrderStatus = async (req, res, next) => {
 		const order = await orderModel.findByIdAndUpdate(
 			id,
 			{ status },
-			{ new: true }
+			{ returnDocument: 'after' }
 		)
 		.populate('user', 'name email')
 		.populate('categoryBreakdown.categoryId', 'name slug');
@@ -282,7 +282,7 @@ export const updatePaymentStatus = async (req, res, next) => {
 		const order = await orderModel.findByIdAndUpdate(
 			id,
 			{ paymentStatus },
-			{ new: true }
+			{ returnDocument: 'after' }
 		)
 		.populate('user', 'name email')
 		.populate('categoryBreakdown.categoryId', 'name slug');

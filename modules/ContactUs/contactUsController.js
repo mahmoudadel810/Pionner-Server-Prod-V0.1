@@ -199,7 +199,7 @@ export const markAsRead = async (req, res, next) => {
          .findByIdAndUpdate(
             id,
             { isRead: true },
-            { new: true }
+            { returnDocument: 'after' }
          )
          .select("-__v");
 

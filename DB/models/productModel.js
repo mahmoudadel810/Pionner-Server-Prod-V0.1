@@ -136,14 +136,12 @@ const productSchema = new mongoose.Schema(
 	}
 );
 
-productSchema.pre('save', function(next) {
+productSchema.pre('save', function() {
 	if ((this.isModified('name') || !this.slug) && this.name) {
 		this.slug = this.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
 	}
 	
 	this.inStock = this.stockQuantity > 0;
-	
-	next();
 });
 
 productSchema.virtual('stockStatus').get(function() {

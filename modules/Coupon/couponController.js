@@ -159,7 +159,7 @@ export const updateCoupon = async (req, res, next) => {
 		if (expiryDate !== undefined) updateData.expiryDate = new Date(expiryDate);
 		if (isActive !== undefined) updateData.isActive = isActive;
 
-		const coupon = await couponModel.findByIdAndUpdate(id, updateData, { new: true, runValidators: true });
+		const coupon = await couponModel.findByIdAndUpdate(id, updateData, { returnDocument: 'after', runValidators: true });
 
 		if (!coupon) {
 			return res.status(404).json({
